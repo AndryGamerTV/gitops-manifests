@@ -15,8 +15,9 @@ WORKDIR /app
 
 # Запуск від непривілейованого користувача
 RUN addgroup -S springgroup && adduser -S springuser -G springgroup
+
+COPY --chown=springuser:springgroup --from=builder /app/target/*.jar app.jar
 USER springuser:springgroup
 
-COPY --from=builder /app/target/*.jar app.jar
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "app.jar"]
